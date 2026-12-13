@@ -1,0 +1,16 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Données (trop lourdes pour GitHub : chacun les télécharge avec python -m donnees.telecharger)
+donnees/brut/*.mat
+
+# Résultats générés (figures, CSV d'indicateurs)
+resultats/
+
+# Divers
+*.mp4
+.DS_Store
+.vscode/
