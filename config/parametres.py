@@ -80,7 +80,10 @@ FENETRE_PONDERATION = "hann"      # fenêtre de pondération avant FFT (limite l
 # Bande du filtre passe-bande avant l'enveloppe : elle doit encadrer une zone de
 # résonance de la structure, excitée par les chocs du défaut. À choisir en regardant
 # le spectre des signaux défectueux (là où l'énergie augmente par rapport au signal normal).
-BANDE_ENVELOPPE = (2_000, 5_000)  # Hz (à régler)
+BANDE_ENVELOPPE = (2_400, 4_000)  # Hz : zone où les 3 défauts dépassent le sain d'un facteur ~10
+                                  # (spectre moyen, fichiers 97, 105, 118, 130) ; au-delà de 4 kHz,
+                                  # le signal sain a ses propres pics (4,1-4,4 kHz)
+                                  
 ORDRE_FILTRE = 4                  # ordre du Butterworth passe-bande
 
 FMAX_ENVELOPPE = 500              # Hz : on n'affiche le spectre d'enveloppe que jusqu'à 500 Hz
