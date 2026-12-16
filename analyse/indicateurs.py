@@ -1,5 +1,4 @@
-"""Indicateurs statistiques par fenêtre.            ← À FAIRE (rôle C)
-
+"""Indicateurs statistiques par fenêtre.     
 Un roulement sain vibre de façon « régulière » (proche d'un bruit gaussien) ;
 un défaut ajoute des chocs : quelques pics forts, rares → la distribution
 s'étale vers les grandes valeurs. Les indicateurs ci-dessous mesurent ça.
@@ -17,22 +16,41 @@ Les trois derniers dépendent de la vitesse (rpm) : il faut la passer en argumen
 """
 
 import numpy as np
+import pandas as pd
+from scipy.stats import kurtosis, skew
 
 from config.parametres import FS, INDICATEURS
+from analyse.enveloppe import spectre_enveloppe, amplitude_autour
+from analyse.frequences_defaut import frequences_defaut
 
 
 def indicateurs_temporels(x):
     """Renvoie un dict {rms, crete, facteur_crete, kurtosis, asymetrie} pour une fenêtre.
 
-    Indice : scipy.stats.kurtosis(x) (renvoie déjà la version « − 3 ») et scipy.stats.skew(x).
-    Vérification : sur rng.standard_normal(100_000), kurtosis ≈ 0 et facteur de crête ≈ 4 à 5.
+    La moyenne (décalage du capteur) est retirée avant le calcul.
     """
-    raise NotImplementedError("À FAIRE : indicateurs temporels")
+    x = np.asarray(x, dtype=float)
+    x = x - x.mean()
+    rms = float(np.sqrt(np.mean(x**2)))
+    crete = float(np.max(np.abs(x)))
+    return {
+        "rms": rms,
+        "crete": crete,
+        "facteur_crete": crete / rms if rms > 0 else 0.0,
+        "kurtosis": float(kurtosis(x)),   # définition de Fisher : 0 pour un gaussien
+        "asymetrie": float(skew(x)),
+    }
 
 
 def indicateurs_frequentiels(x, rpm, fs=FS):
     """Renvoie un dict {energie_bpfi, energie_bpfo, energie_bsf2} pour une fenêtre."""
-    raise NotImplementedError("À FAIRE : énergies aux fréquences de défaut")
+    f, A = spectre_enveloppe(x, fs=fs)
+    defauts = frequences_defaut(rpm)
+    return {
+        "energie_bpfi": float(amplitude_autour(f, A, defauts["BPFI"])),
+        "energie_bpfo": float(amplitude_autour(f, A, defauts["BPFO"])),
+        "energie_bsf2": float(amplitude_autour(f, A, defauts["BSF2"])),
+    }
 
 
 def table_indicateurs(fenetres, rpm, meta):
@@ -42,4 +60,6 @@ def table_indicateurs(fenetres, rpm, meta):
     meta     : dict avec au moins numero, classe, diametre, charge (copiés dans chaque ligne)
     Sortie   : pandas.DataFrame avec les colonnes de meta + INDICATEURS.
     """
-    raise NotImplementedError("À FAIRE : table des indicateurs")
+    lignes = [{**meta, **indicateurs_temporels(x), **indicateurs_frequentiels(x, rpm)}
+              for x in fenetres]
+    return pd.DataFrame(lignes, columns=list(meta) + INDICATEURS)

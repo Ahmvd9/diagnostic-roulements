@@ -1,9 +1,0 @@
-protocole,methode,exactitude
-charge 3,regle,0.6604414261460102
-charge 3,knn,0.931239388794567
-"diametre 0.007"" exclu",regle,0.6932635709614127
-"diametre 0.007"" exclu",knn,0.7155003270111184
-"diametre 0.014"" exclu",regle,0.555045871559633
-"diametre 0.014"" exclu",knn,0.3623853211009174
-"diametre 0.021"" exclu",regle,0.7098039215686275
-"diametre 0.021"" exclu",knn,0.7287581699346405
