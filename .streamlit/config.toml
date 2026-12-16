@@ -1,0 +1,16 @@
+# Thème de base de l'interface VIBRA·DIAG (le reste du style est dans interface/theme.py)
+[theme]
+base = "dark"
+primaryColor = "#38BDF8"
+backgroundColor = "#0B0E13"
+secondaryBackgroundColor = "#11161D"
+textColor = "#E6EDF3"
+
+[server]
+headless = true
+
+[client]
+toolbarMode = "viewer"   # cache le bouton « Deploy » (plus propre pour la vidéo)
+
+[browser]
+gatherUsageStats = false
