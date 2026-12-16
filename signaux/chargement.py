@@ -4,9 +4,8 @@ Chaque fichier .mat contient des variables nommées par exemple :
     X105_DE_time  (accéléromètre côté entraînement)
     X105_FE_time  (accéléromètre côté ventilateur)
     X105RPM       (vitesse mesurée)
-Attention : quelques fichiers contiennent des noms de variables qui ne correspondent
-pas à leur numéro (par exemple un fichier normal qui contient deux séries « DE »).
-On cherche donc la variable de façon tolérante.
+Certains fichiers ont des noms de variables qui ne correspondent pas à leur numéro :
+la variable est donc cherchée de façon tolérante.
 """
 
 import os

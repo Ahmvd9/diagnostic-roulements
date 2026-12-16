@@ -1,7 +1,4 @@
-"""Analyse d'enveloppe : le cœur du diagnostic (rôle B).
-
-Filtre passe-bande -> enveloppe (Hilbert) -> spectre de l'enveloppe.
-"""
+"""Analyse d'enveloppe : filtre passe-bande -> enveloppe (Hilbert) -> spectre de l'enveloppe."""
 
 import numpy as np
 from scipy.signal import butter, hilbert, sosfiltfilt

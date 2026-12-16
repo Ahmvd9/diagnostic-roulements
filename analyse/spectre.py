@@ -1,9 +1,7 @@
-"""Analyse spectrale : FFT et spectrogramme.   
+"""Analyse spectrale : FFT et spectrogramme.
 
-Objectif : montrer que le spectre « brut » d'un signal défectueux diffère du signal sain
-(énergie qui monte dans une zone de haute fréquence = résonance excitée par les chocs),
-mais que la fréquence de défaut (≈ 100 à 160 Hz) n'y apparaît PAS clairement.
-C'est l'argument qui justifie ensuite l'analyse d'enveloppe.
+Le spectre brut montre la résonance excitée par les chocs, mais pas clairement la fréquence
+de défaut (≈ 100 à 160 Hz) : c'est ce qui justifie l'analyse d'enveloppe.
 """
 
 import numpy as np
@@ -15,9 +13,9 @@ from config.parametres import FS, FENETRE_PONDERATION
 def spectre(x, fs=FS, fenetre=FENETRE_PONDERATION):
     """Spectre d'amplitude unilatéral d'un signal réel. Renvoie (f, A)."""
     x = np.asarray(x, dtype=float)
-    x = x - x.mean()                         # 1. retirer la composante continue
-    w = get_window(fenetre, len(x))          # 2. fenêtre de pondération
-    A = 2 * np.abs(np.fft.rfft(x * w)) / w.sum()   # 3-4. FFT + normalisation en amplitude
+    x = x - x.mean()                         # retrait de la composante continue
+    w = get_window(fenetre, len(x))
+    A = 2 * np.abs(np.fft.rfft(x * w)) / w.sum()   # normalisation : amplitude en g
     f = np.fft.rfftfreq(len(x), d=1 / fs)
     return f, A
 
@@ -51,7 +49,7 @@ if __name__ == "__main__":
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 9))
     couleurs = dict(zip(CLASSES, ["k", "tab:red", "tab:green", "tab:blue"]))
     for c in CLASSES:
-        # Vraies données si disponibles (charge 0, plus petit défaut), sinon simulation
+        # vraies données si disponibles (charge 0), sinon simulation
         candidats = [n for n in cat[(cat.classe == c) & (cat.charge == 0)].numero if n in dispo]
         if candidats:
             d = charger_fichier(candidats[0])
@@ -64,7 +62,7 @@ if __name__ == "__main__":
         ax1.semilogy(f, A, color=couleurs[c], lw=0.7, label=f"{c} ({src})")
 
         if c == "bague_exterieure":
-            # Zoom basse fréquence : la fréquence de défaut est-elle visible ?
+            # zoom 0-500 Hz : la BPFO n'y ressort pas nettement
             fd = frequences_defaut(rpm)
             m = f <= 500
             ax2.plot(f[m], A[m], color=couleurs[c], lw=0.8, label=f"bague extérieure ({src})")

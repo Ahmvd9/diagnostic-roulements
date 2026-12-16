@@ -238,7 +238,7 @@ def fig_boites(table, colonne, nom, noms, hauteur=420):
     return fig
 
 
-# ------------------------------------------------------------------ ajouts pour les onglets détaillés
+# ------------------------------------------------------------------ onglets détaillés
 def fig_filtre_et_enveloppe(t, x_filtre, env, titre, hauteur=460):
     """En haut : signal filtré dans la bande. En bas : son enveloppe (moyenne retirée,
     comme dans analyse/enveloppe.py). Les deux partagent l'axe du temps."""

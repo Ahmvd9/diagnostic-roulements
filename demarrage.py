@@ -2,9 +2,8 @@
 
     python demarrage.py
 
-Vérifie que les bibliothèques sont là, affiche les fréquences de défaut,
-trace un signal simulé par classe, puis (si les données sont téléchargées)
-un vrai signal par classe. Aucune analyse ici : c'est juste un contrôle.
+Vérifie les bibliothèques, affiche les fréquences de défaut et trace un signal
+simulé et (si les données sont présentes) un signal réel par classe.
 """
 
 import sys

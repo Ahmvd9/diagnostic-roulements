@@ -1,7 +1,6 @@
-"""Produit les résultats du rapport (rôle C).
+"""Évaluation des classifieurs : python -m classification.experiences
 
-Lancer depuis la racine :   python -m classification.experiences
-Sorties dans resultats/ : indicateurs.csv, scores.csv, *.png
+Sorties dans resultats/ : indicateurs.csv, scores.csv, matrices de confusion, boîtes à moustaches.
 """
 
 import os
@@ -54,7 +53,7 @@ def main():
 
     scores = []
 
-    # --- Protocole 1 : séparation par charge
+    # Protocole 1 : test sur une charge jamais vue
     train = table[table["charge"].isin(CHARGES_ENTRAINEMENT)]
     test = table[table["charge"].isin(CHARGES_TEST)]
     predictions = {"regle": regle_experte(test), "knn": entrainer_knn(train).predict(test[INDICATEURS])}
@@ -64,8 +63,7 @@ def main():
         figure_confusion(matrice, f"{methode}, test charge 3 : {exactitude:.1%}", f"confusion_{methode}")
         print(f"\nConfusion {methode} (charge 3), ordre {CLASSES} :\n{matrice}")
 
-    # --- Protocole 2 : taille de défaut jamais vue (plus sévère).
-    # Les fichiers sains n'ont pas de diamètre : ils restent séparés par charge.
+    # Protocole 2 : taille de défaut jamais vue (les sains restent séparés par charge)
     sain = table["classe"] == "normal"
     for diametre in DIAMETRES:
         if not (table["diametre"] == diametre).any():

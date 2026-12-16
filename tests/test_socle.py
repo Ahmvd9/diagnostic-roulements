@@ -1,7 +1,4 @@
-"""Tests du socle. Lancer depuis la racine :  python -m pytest -q
-
-Ajoutez vos propres tests ici au fur et à mesure (spectre, enveloppe, indicateurs…).
-"""
+"""Tests : python -m pytest -q"""
 
 import numpy as np
 import pytest

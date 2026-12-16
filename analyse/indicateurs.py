@@ -1,7 +1,7 @@
-"""Indicateurs statistiques par fenêtre.     
-Un roulement sain vibre de façon « régulière » (proche d'un bruit gaussien) ;
-un défaut ajoute des chocs : quelques pics forts, rares → la distribution
-s'étale vers les grandes valeurs. Les indicateurs ci-dessous mesurent ça.
+"""Indicateurs statistiques par fenêtre.
+
+Un roulement sain vibre comme un bruit proche du gaussien ; un défaut ajoute des chocs
+rares et forts, qui étalent la distribution vers les grandes valeurs.
 
     rms            = sqrt(moyenne(x²))                 énergie du signal
     crete          = max(|x|)                          plus grand pic
@@ -12,7 +12,7 @@ s'étale vers les grandes valeurs. Les indicateurs ci-dessous mesurent ça.
     energie_bpfo   = idem à BPFO
     energie_bsf2   = idem à BSF2
 
-Les trois derniers dépendent de la vitesse (rpm) : il faut la passer en argument.
+Les trois énergies dépendent de la vitesse (rpm).
 """
 
 import numpy as np
@@ -25,10 +25,7 @@ from analyse.frequences_defaut import frequences_defaut
 
 
 def indicateurs_temporels(x):
-    """Renvoie un dict {rms, crete, facteur_crete, kurtosis, asymetrie} pour une fenêtre.
-
-    La moyenne (décalage du capteur) est retirée avant le calcul.
-    """
+    """Renvoie un dict {rms, crete, facteur_crete, kurtosis, asymetrie} (moyenne retirée)."""
     x = np.asarray(x, dtype=float)
     x = x - x.mean()
     rms = float(np.sqrt(np.mean(x**2)))
