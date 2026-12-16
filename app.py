@@ -22,7 +22,12 @@ st.title("Diagnostic de défauts de roulements par analyse vibratoire")
 
 COULEURS_DEFAUT = {"BPFO": "tab:blue", "BSF2": "tab:green", "BPFI": "tab:red"}
 NOMS_DEFAUT = {"BPFO": "BPFO (bague ext.)", "BSF2": "2×BSF (bille)", "BPFI": "BPFI (bague int.)"}
-
+LIBELLES = {
+    "normal": "✅ Roulement sain",
+    "bague_exterieure": "⚠️ Défaut sur la bague extérieure",
+    "bague_interieure": "⚠️ Défaut sur la bague intérieure",
+    "bille": "⚠️ Défaut sur une bille",
+}
 
 # ------------------------------------------------------------------ fonctions mises en cache
 @st.cache_data
@@ -54,7 +59,7 @@ if source == "Simulation":
     charge = st.sidebar.selectbox("Charge moteur (HP)", list(REGIMES))
     rpm = REGIMES[charge]
     _, x = simuler(classe, rpm=rpm, rng=np.random.default_rng(SEED))
-    titre = f"Simulation : {classe}, {rpm} tr/min"
+    titre = f"Simulation : {LIBELLES[classe]}, {rpm} tr/min"
 else:
     dispo = fichiers_disponibles()
     if not dispo:
@@ -65,9 +70,8 @@ else:
         "Fichier", cat.itertuples(index=False),
         format_func=lambda r: f"{r.numero} · {r.classe} · {r.diametre}\" · {r.charge} HP")
     x, rpm, classe, diametre, charge = charger(choix.numero)
-    titre = f"Fichier {choix.numero} : {classe}, défaut {diametre}\", {charge} HP, {rpm:.0f} tr/min"
+    titre = f"Fichier {choix.numero} : {LIBELLES[classe]}, défaut {diametre}\", {charge} HP, {rpm:.0f} tr/min"
 
-# Signal sain de même charge, pour comparer
 comparer = st.sidebar.checkbox("Comparer au roulement sain (même charge)", value=True)
 x_sain = None
 if comparer and classe != "normal":
@@ -162,8 +166,12 @@ with onglets[3]:
 with onglets[4]:
     try:
         from classification.classifieur import diagnostiquer_signal
-        st.metric("Diagnostic", diagnostiquer_signal(x, rpm))
-        st.caption(f"Vraie classe : {classe}")
+        verdict = diagnostiquer_signal(x, rpm)
+        if verdict == "normal":
+            st.success(LIBELLES[verdict])
+        else:
+            st.error(LIBELLES[verdict])
+        st.caption(f"Vraie classe du fichier : {LIBELLES.get(classe, classe)}")
     except (NotImplementedError, ImportError):
         st.info("En attente de C : classification/classifieur.py. L'interface attend une fonction "
                 "diagnostiquer_signal(x, rpm) qui renvoie l'une des classes.")
