@@ -66,3 +66,31 @@ def evaluer(y_vrai, y_predit):
     """Renvoie (exactitude, matrice_de_confusion) dans l'ordre de CLASSES."""
     return (float(accuracy_score(y_vrai, y_predit)),
             confusion_matrix(y_vrai, y_predit, labels=CLASSES))
+
+# ---------------------------------------------------------------- utilisé par l'interface
+_MODELE = None
+
+
+def _modele_interface():
+    """k-NN entraîné une seule fois sur tous les fichiers disponibles.
+
+    Réutilise resultats/indicateurs.csv (produit par experiences.py) s'il existe,
+    sinon calcule les indicateurs de tous les fichiers (plus lent).
+    """
+    global _MODELE
+    if _MODELE is None:
+        import os
+        from signaux.chargement import fichiers_disponibles
+        chemin = os.path.join("resultats", "indicateurs.csv")
+        table = pd.read_csv(chemin) if os.path.exists(chemin) else construire_jeu(fichiers_disponibles())
+        _MODELE = entrainer_knn(table)
+    return _MODELE
+
+
+def diagnostiquer_signal(x, rpm):
+    """Diagnostic d'un signal complet : découpe en fenêtres, calcule les indicateurs,
+    puis vote majoritaire des fenêtres (k-NN). Renvoie l'une des CLASSES."""
+    fenetres = decouper(x, FENETRE_INDICATEURS, RECOUVREMENT)
+    table = table_indicateurs(fenetres, rpm, {})
+    votes = pd.Series(_modele_interface().predict(table[INDICATEURS]))
+    return str(votes.value_counts().idxmax())
