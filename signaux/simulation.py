@@ -1,9 +1,8 @@
 """Simulation d'un signal vibratoire de roulement, sain ou défectueux.
 
-Sert à tester toute la chaîne de traitement AVANT d'avoir les vraies données,
-et à vérifier qu'une méthode retrouve bien la fréquence de défaut connue.
+Sert à vérifier la chaîne de traitement sur un signal dont on connaît la réponse.
 
-Modèle (classique en diagnostic vibratoire) :
+Modèle :
     x(t) = balourd + Σ_k  A_k · h(t − t_k) + bruit
     - balourd : sinusoïde à la fréquence de rotation fr (toujours présente, même sain) ;
     - chocs : à chaque passage d'une bille sur le défaut, à des instants t_k espacés
@@ -13,9 +12,6 @@ Modèle (classique en diagnostic vibratoire) :
     - A_k : amplitude des chocs. Pour la bague intérieure et la bille, le défaut tourne
       et entre/sort de la zone de charge : l'amplitude est modulée (à fr pour la bague
       intérieure, à la fréquence de cage FTF pour la bille).
-Point clé : l'information utile (le rythme des chocs, ≈ 100 Hz) est portée par une
-« porteuse » haute fréquence (la résonance, ≈ 3,5 kHz). C'est ce qui justifie l'analyse
-d'enveloppe : démoduler pour retrouver le rythme.
 """
 
 import numpy as np

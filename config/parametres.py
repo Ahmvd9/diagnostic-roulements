@@ -1,14 +1,9 @@
-"""Paramètres du projet : diagnostic de défauts de roulements par analyse vibratoire.
-
-Règle d'équipe : aucun paramètre n'est écrit en dur ailleurs. Tout le monde lit ici.
-Les valeurs marquées « à régler » sont des points de départ raisonnables :
-les ajuster fait partie du travail, et chaque changement doit être justifié dans le rapport.
-"""
+"""Paramètres du projet : toutes les constantes sont définies ici et seulement ici."""
 
 # ---------------------------------------------------------------------------
 # 1. Reproductibilité
 # ---------------------------------------------------------------------------
-SEED = 42  # graine commune pour tout l'aléatoire (simulation, découpage train/test)
+SEED = 42  # graine de l'aléatoire (simulation)
 
 # ---------------------------------------------------------------------------
 # 2. Acquisition (banc d'essai CWRU)
@@ -32,8 +27,7 @@ ROULEMENT = {
     "angle_contact_deg": 0.0,    # angle de contact (0 pour un roulement rigide à billes)
 }
 
-# Multiplicateurs officiels publiés par CWRU (fréquence de défaut = multiplicateur × fréquence de rotation)
-# Servent à vérifier le calcul fait à partir de la géométrie (voir analyse/frequences_defaut.py).
+# Multiplicateurs publiés par CWRU (fréquence de défaut = multiplicateur × fr) : servent à vérifier le calcul géométrique
 MULTIPLICATEURS_CWRU = {
     "BPFI": 5.4152,    # bague intérieure (Ball Pass Frequency, Inner race)
     "BPFO": 3.5848,    # bague extérieure (Ball Pass Frequency, Outer race)
@@ -73,17 +67,14 @@ FENETRE_INDICATEURS = 2_048       # échantillons
 RECOUVREMENT = 0.5                # 50 % de recouvrement entre fenêtres successives
 
 # ---------------------------------------------------------------------------
-# 6. Analyse spectrale et d'enveloppe (à régler)
+# 6. Analyse spectrale et d'enveloppe
 # ---------------------------------------------------------------------------
 FENETRE_PONDERATION = "hann"      # fenêtre de pondération avant FFT (limite les fuites spectrales)
 
-# Bande du filtre passe-bande avant l'enveloppe : elle doit encadrer une zone de
-# résonance de la structure, excitée par les chocs du défaut. À choisir en regardant
-# le spectre des signaux défectueux (là où l'énergie augmente par rapport au signal normal).
-BANDE_ENVELOPPE = (2_400, 4_000)  # Hz : zone où les 3 défauts dépassent le sain d'un facteur ~10
-                                  # (spectre moyen, fichiers 97, 105, 118, 130) ; au-delà de 4 kHz,
-                                  # le signal sain a ses propres pics (4,1-4,4 kHz)
-                                  
+# Bande du passe-bande avant l'enveloppe : zone de résonance excitée par les chocs.
+# Les 3 défauts y dépassent le sain d'un facteur ~10 (spectres moyens de 97, 105, 118, 130) ;
+# au-delà de 4 kHz, le signal sain a ses propres pics (4,1-4,4 kHz).
+BANDE_ENVELOPPE = (2_400, 4_000)  # Hz
 ORDRE_FILTRE = 4                  # ordre du Butterworth passe-bande
 
 FMAX_ENVELOPPE = 500              # Hz : on n'affiche le spectre d'enveloppe que jusqu'à 500 Hz
@@ -95,14 +86,13 @@ N_HARMONIQUES = 3                 # on cherche le pic et ses 2 premières harmon
 # ---------------------------------------------------------------------------
 INDICATEURS = ["rms", "crete", "facteur_crete", "kurtosis", "asymetrie",
                "energie_bpfi", "energie_bpfo", "energie_bsf2"]
-K_VOISINS = 5                     # k plus proches voisins (à régler)
-# Séparation entraînement / test PAR CHARGE (et pas fenêtre par fenêtre), pour éviter
-# que deux morceaux du même enregistrement se retrouvent des deux côtés.
+K_VOISINS = 5                     # k plus proches voisins
+# Séparation entraînement / test par charge (et non fenêtre par fenêtre) : évite la fuite de données.
 CHARGES_ENTRAINEMENT = [0, 1, 2]
 CHARGES_TEST = [3]
 
 # ---------------------------------------------------------------------------
-# 8. Simulation (pour tester la chaîne sans les vraies données)
+# 8. Simulation (signal artificiel dont on connaît la réponse)
 # ---------------------------------------------------------------------------
 SIMULATION = {
     "duree": 2.0,               # s

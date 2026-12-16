@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Données (trop lourdes pour GitHub : chacun les télécharge avec python -m donnees.telecharger)
+# Données CWRU (téléchargées par python -m donnees.telecharger)
 donnees/brut/*.mat
 
 # Résultats générés (figures, CSV d'indicateurs)

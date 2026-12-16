@@ -1,9 +1,4 @@
-"""Calculs de l'interface.
-
-Ici on ne réécrit AUCUN traitement : on appelle seulement les modules du projet
-(signaux, analyse, classification) et on garde les résultats en cache
-(st.cache_data) pour que l'interface reste fluide.
-"""
+"""Calculs de l'interface : appels aux modules du projet, mis en cache (st.cache_data)."""
 
 import inspect
 import os
@@ -27,8 +22,7 @@ from classification.classifieur import (diagnostiquer_signal, regle_experte, ent
 
 DOSSIER_RESULTATS = "resultats"
 
-# Seuil de kurtosis de la règle experte : lu directement dans la fonction (valeur par défaut
-# de son paramètre), pour ne pas le recopier en dur dans l'interface.
+# Seuil de kurtosis de la règle experte, lu dans la fonction pour ne pas le recopier
 SEUIL_KURTOSIS = inspect.signature(regle_experte).parameters["seuil_kurtosis"].default
 
 

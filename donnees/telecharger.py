@@ -1,11 +1,10 @@
 """Télécharge les fichiers CWRU du catalogue dans donnees/brut/.
 
-À lancer UNE fois sur ta machine, depuis la racine du projet :
+À lancer une fois, depuis la racine du projet :
     python -m donnees.telecharger            # sélection minimale (28 fichiers, ~90 Mo)
     python -m donnees.telecharger --tout     # tout le catalogue (40 fichiers, ~120 Mo)
 
-Les fichiers déjà présents ne sont pas retéléchargés.
-Les données ne sont PAS mises sur GitHub (voir .gitignore) : chacun les télécharge.
+Les fichiers déjà présents ne sont pas retéléchargés. Les données ne sont pas versionnées.
 """
 
 import argparse
