@@ -6,7 +6,7 @@ Encadrement : Mme Ndèye Fatou Ngom Diop.
 | Membre | Contribution |
 |---|---|
 | Cheikhna Ahmad Tidiane Diallo | Socle du projet, analyse spectrale et choix de la bande, interface graphique |
-| Ndèye Yaram Diop | Filtrage passe-bande et analyse d'enveloppe (Hilbert) |
+| Ndeye Yarame Diop | Filtrage passe-bande et analyse d'enveloppe (Hilbert) |
 | Aminata Ndack Fall | Indicateurs statistiques, classification et évaluation |
 
 ## Problématique
